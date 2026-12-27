@@ -1,7 +1,7 @@
-# End-to-End Facial Recognition System on LFW
+﻿# End-to-End Facial Recognition System on LFW
 
 ## Summary
-A custom PyTorch face-embedding network trained with triplet loss on LFW, evaluated in a separate verification/identification workflow, and served through FastAPI with an HTML/JavaScript frontend.
+Pretrained Inception-ResNet-v1 (VGGFace2, facenet-pytorch), frozen, with a new 128-d layer trained with triplet loss on LFW (B_Siamese_Training_v2_ResNet.ipynb). Served by backend_v2 with an HTML/JavaScript frontend. Also needs: pip install requests tqdm, then pip install --no-deps facenet-pytorch.
 
 ## Folder structure
 ```text
@@ -31,7 +31,7 @@ Download/extract LFW separately. Do not commit the dataset. Set `DATASET_ROOT` i
 
 ## Run order
 1. Run Module A to explore data and create identity splits.
-2. Run Module B to train and save the custom model.
+2. Run B_Siamese_Training_v2_ResNet.ipynb to train and test.
 3. Run Module C to evaluate verification and identification and save the threshold.
 4. Run Module D to create the FastAPI backend.
 5. Run Module E to create the frontend.
@@ -40,7 +40,7 @@ Download/extract LFW separately. Do not commit the dataset. Set `DATASET_ROOT` i
 ## Start application
 From the project root:
 ```powershell
-uvicorn backend.main:app --reload
+uvicorn backend_v2.main:app --reload
 ```
 In another terminal:
 ```powershell
@@ -50,11 +50,12 @@ Open `http://127.0.0.1:5500`.
 
 ## Results
 Fill in only after running the notebooks:
-- Test verification accuracy: TODO
-- Test ROC AUC: TODO
-- Validation-selected threshold: TODO
-- Training epochs / device: TODO
-- Known gallery identities: TODO
+- Test verification accuracy: 99.30%
+- Test ROC AUC: 0.9996
+- Validation-selected threshold: 1.0346
+- Training epochs / device: 20 / CPU
+- Known gallery identities: 6
 
 ## Limitations
 The supplied implementation is a baseline. Detection quality, image alignment, video overlay rendering and model accuracy depend on dataset quality and local hardware. Report observed limitations honestly.
+
